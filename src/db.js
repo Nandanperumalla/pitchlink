@@ -12,7 +12,9 @@ export async function initDb() {
     client = { query: (sql, params) => pool.query(sql, params) };
   } else {
     const { PGlite } = await import('@electric-sql/pglite');
-    const db = new PGlite(process.env.PGLITE_DIR || './data/pglite');
+    const dir = process.env.PGLITE_DIR || './data/pglite';
+    (await import('node:fs')).mkdirSync(dir, { recursive: true });
+    const db = new PGlite(dir);
     await db.waitReady;
     client = { query: (sql, params) => db.query(sql, params) };
   }
