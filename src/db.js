@@ -12,7 +12,9 @@ export async function initDb() {
     client = { query: (sql, params) => pool.query(sql, params) };
   } else {
     const { PGlite } = await import('@electric-sql/pglite');
-    const dir = process.env.PGLITE_DIR || './data/pglite';
+    // On Vercel without a database the only writable folder is /tmp, and it does not last: add DATABASE_URL.
+    if (process.env.VERCEL) console.warn('DATABASE_URL is not set: data will not persist. Add a Postgres database.');
+    const dir = process.env.PGLITE_DIR || (process.env.VERCEL ? '/tmp/pglite' : './data/pglite');
     (await import('node:fs')).mkdirSync(dir, { recursive: true });
     const db = new PGlite(dir);
     await db.waitReady;
