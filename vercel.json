@@ -1,7 +1,17 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.js": { "includeFiles": "public/**", "maxDuration": 30 }
+  "services": {
+    "pitchlink": {
+      "root": ".",
+      "buildCommand": "npm ci"
+    }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "pitchlink"
+      }
+    }
+  ]
 }
