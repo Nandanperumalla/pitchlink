@@ -8,9 +8,9 @@ Freelancers, agencies and consultants tell their own Claude about a deal in plai
 
 | | |
 |---|---|
-| Live app | `https://<your-render-app>.onrender.com` |
+| Live app | `https://pitchlink-seven.vercel.app` |
 | Test login | `demo@pitchlink.app` / `demo1234` |
-| MCP link (demo account) | `https://<your-render-app>.onrender.com/mcp/pk_demo_volopay_review` |
+| MCP link (demo account) | `https://pitchlink-seven.vercel.app/mcp/pk_demo_volopay_review` |
 
 ## Connect it to Claude
 
@@ -23,7 +23,7 @@ Freelancers, agencies and consultants tell their own Claude about a deal in plai
 
 **Claude Code**
 ```bash
-claude mcp add --transport http pitchlink https://<your-render-app>.onrender.com/mcp/pk_demo_volopay_review
+claude mcp add --transport http pitchlink https://pitchlink-seven.vercel.app/mcp/pk_demo_volopay_review
 ```
 
 ### MCP tools
@@ -56,12 +56,12 @@ npm start            # http://localhost:3000, demo account is created on first s
 npm test             # end-to-end check against the running server (BASE=http://localhost:3000)
 ```
 
-## Deploy (Render, free)
+## Deploy
 
-1. Push this repo to GitHub.
-2. On [render.com](https://render.com): **New → Blueprint**, pick the repo. `render.yaml` creates the web service and a free Postgres database.
-3. When it is live, open `https://<app>.onrender.com/health` → `{"ok":true}`.
+**Vercel (live version, free)**: import the repo in Vercel; `vercel.json` points it at `src/app.js` (Express). Add a Neon Postgres database from the project's *Storage* tab, which sets `DATABASE_URL`, then redeploy. Every push to `main` deploys.
 
-The free web service sleeps after 15 minutes idle; the first request then takes ~30–50 seconds. Open the app once before a demo.
+**Render (alternative)**: **New → Blueprint**, pick the repo. `render.yaml` creates the web service and a free Postgres database. The free service sleeps when idle, so the first request can take ~50 s.
+
+Check `https://<host>/health` → `{"ok":true}`.
 
 Optional env vars: `DEMO_PASSWORD`, `DEMO_API_KEY`, `PUBLIC_URL` (force the base URL used in links).
